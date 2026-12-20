@@ -1,0 +1,39 @@
+[project]
+name = "vyra"
+version = "0.1.0"
+description = "Study project for transformer inference engineering."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=1.26",
+    "pandas>=3.1.2",
+    "sentencepiece>=0.2.3",
+    "tokenizers>=0.23.3",
+    "torch>=2.2",
+    "transformers>=4.40",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+    "jupyter>=1.0",
+    "matplotlib>=3.8",
+    "pytest>=8.0",
+    "python-dotenv>=1.2.4",
+]
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,13 @@
+flowchart LR
+    Client[Client] --> Tokenize[Tokenize prompt]
+    Tokenize --> Schedule[Scheduler admits the request]
+    Schedule --> Prefill[Prefill: full prompt forward]
+    Prefill --> Cache[Write KV cache]
+    Cache --> Sample[Sample next token]
+    Sample --> Decode[Decode one token]
+    Decode --> Cache
+    Sample --> Detok[Detokenize]
+    Detok --> Client
+    Sample --> Stop{Stop?}
+    Stop -->|no| Decode
+    Stop -->|yes| Detok

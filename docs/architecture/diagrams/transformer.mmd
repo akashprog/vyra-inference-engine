@@ -1,0 +1,17 @@
+flowchart TB
+    Tokens[Token ids] --> Emb[Token embedding]
+    Pos[Position ids] --> PosEmb[Position embedding]
+    Emb --> Add[Sum]
+    PosEmb --> Add
+    Add --> Block[Decoder block x N]
+    subgraph Block
+        direction TB
+        LN1[RMSNorm or LayerNorm] --> Attn[Causal self-attention]
+        Attn --> Res1[Residual add]
+        Res1 --> LN2[Norm]
+        LN2 --> MLP[MLP]
+        MLP --> Res2[Residual add]
+    end
+    Block --> FinalNorm[Final norm]
+    FinalNorm --> LMHead[LM head]
+    LMHead --> Logits[Vocab logits]

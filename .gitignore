@@ -1,0 +1,28 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Local model weights and run outputs
+models/
+results/*
+!results/.gitkeep
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Experiment scratch
+experiments/**/outputs/
+benchmarks/**/results/*
+!benchmarks/**/results/.gitkeep
+.env

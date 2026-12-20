@@ -6,8 +6,7 @@ The work is organised as a 16-week learning and implementation programme. Each w
 
 ## Start here
 
-**Companion article:** *Following a Prompt: What Actually Happens When You Call an LLM?*  
-(https://perspica.in/blog/anatomy-of-llm-request)
+**Companion article:** [*Following a Prompt: What Actually Happens When You Call an LLM?*](https://perspica.in/blog/anatomy-of-llm-request)
 
 Week 1 follows a prompt through four foundational topics:
 
